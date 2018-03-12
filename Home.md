@@ -21,14 +21,36 @@ _(I probably need to read ~~more~~ about methods (and understand them) to know i
 
 ## Algorithm / Method
 
-[Ancestral reconstruction (wikipedia)](https://en.wikipedia.org/wiki/Ancestral_reconstruction#Methods_and_algorithms) lists 3 main algorithms for ancestral reconstruction:
+### Ancestral reconstruction
+Ancestral reconstruction allows to infer ancestral states (genes, phenotypic traits, &hellip;) from a phylogenetic tree which by definition only describe current species and their genetic relationships (the tree topology) &mdash; or genetic distance.
+
+We can list 3 main algorithms for ancestral reconstruction: `[Lit#0]`
 - [Maximum parsimony](https://en.wikipedia.org/wiki/Ancestral_reconstruction#Maximum_parsimony)
 - [Maximum likelihood](https://en.wikipedia.org/wiki/Ancestral_reconstruction#Maximum_likelihood)
 - [Bayesian inference](https://en.wikipedia.org/wiki/Ancestral_reconstruction#Bayesian_inference)
 
+#### Questions
+
 Is the _Maximum Parismony_ method what was chosen?
 
 If so, why? when it seems that the _Bayesian Inference_ method, albeit costly, leads to "better" results (it provides several scenarii rated by their outcome probability e.g.)?   
+
+### Hidden State Prediction
+
+HSP (hidden state prediction) works as follow: `[Lit#2]`
+
+1. Leaves of the tree with an unknown state are removed.
+2. Ancestral states are reconstructed.
+3. Contemporary traits are infered.
+
+It uses ASR (ancestral state reconstruction) algorithms to be able to infer current unknown states.
+See `[Lit#6](Fig. 1)` for an example implementation of such an algorithm (PICRUSt).
+
+#### Questions
+
+TODO: Read again to have a better understanding (some things are still quite _unclear_ :grin:)
+
+What exactly is the shape of the tree we use? It seems that ancestral state reconstruction only works if at least some of the information is available and the tree has some depth, but if only ~2% of the tree has known information and topology and the rest is flat or almost flat with very few information then I cannot see how these methods would be applied.
 
 ## Used information
 From [Ancestral reconstruction (wikipedia)](https://en.wikipedia.org/wiki/Ancestral_reconstruction) :
@@ -49,26 +71,11 @@ In our case, only the phenotype information is used for reconstruction of ancest
 
 # Litterature
 
-## ([link](https://en.wikipedia.org/wiki/Ancestral_reconstruction)) _Wikipedia_ &mdash; Ancestral reconstruction
-
-A broad introduction to Ancestral reconstruction challenges and methods.
-
-## ([link](http://onlinelibrary.wiley.com/doi/10.1111/2041-210X.12111/abstract)) _Methods in Ecology and Evolution_ &mdash; Phylogenetic eigenvector maps: a framework to model and predict species traits
-
-TO READ
-
-## ([link](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4142861/)) _frontiers in Microbiology_ &mdash; Hidden state prediction: a modification of classic ancestral state reconstruction algorithms helps unravel complex symbioses
-
-TO READ
-
-## ([link](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4796935/)) _The ISME Journal_ &mdash; Predicting microbial traits with phylogenies
-
-TO READ
-
-## ([link](https://www.biorxiv.org/content/early/2017/09/05/184663?rss=1&utm_source=dlvr.it&utm_medium=twitter)) _bioR&chi;iv_ &mdash; Parsimonious identification of evolutionary shifts for quantitative characters
-
-TO READ
-
-## ([link](http://rsbl.royalsocietypublishing.org/content/12/7/20160324)) _The Royal Society_ &mdash; Independent origins of parasitism in Animalia
-
-TO READ
+0. _Wikipedia_ &mdash; [Ancestral reconstruction](https://en.wikipedia.org/wiki/Ancestral_reconstruction)
+1. _Methods in Ecology and Evolution_ &mdash; [Phylogenetic eigenvector maps: a framework to model and predict species traits](http://onlinelibrary.wiley.com/doi/10.1111/2041-210X.12111/abstract)
+2. _frontiers in Microbiology_ &mdash; [Hidden state prediction: a modification of classic ancestral state reconstruction algorithms helps unravel complex symbioses](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4142861/)
+3. _The ISME Journal_ &mdash; [Predicting microbial traits with phylogenies
+](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4796935/)
+4. _bioR&chi;iv_ &mdash; [Parsimonious identification of evolutionary shifts for quantitative characters](https://www.biorxiv.org/content/early/2017/09/05/184663?rss=1&utm_source=dlvr.it&utm_medium=twitter)
+5. _The Royal Society_ &mdash; [Independent origins of parasitism in Animalia](http://rsbl.royalsocietypublishing.org/content/12/7/20160324)
+6. _Nature Biotechnology_ &mdash; [Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences](https://www.nature.com/articles/nbt.2676)
