@@ -1,7 +1,7 @@
 # Predicting parasitism traits in the tree of life
 
-![](http://nerdemia.com/wp-content/uploads/2016/01/som-tree.jpg)  
-_The Mana tree_
+![](images/mana-tree.jpg)  
+_The Mana tree_ (source nerdemia.com)
 
 # Understanding of core goals and concepts
 
@@ -79,3 +79,9 @@ In our case, only the phenotype information is used for reconstruction of ancest
 4. _bioR&chi;iv_ &mdash; [Parsimonious identification of evolutionary shifts for quantitative characters](https://www.biorxiv.org/content/early/2017/09/05/184663?rss=1&utm_source=dlvr.it&utm_medium=twitter)
 5. _The Royal Society_ &mdash; [Independent origins of parasitism in Animalia](http://rsbl.royalsocietypublishing.org/content/12/7/20160324)
 6. _Nature Biotechnology_ &mdash; [Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences](https://www.nature.com/articles/nbt.2676)
+
+---
+
+# Meeting notes
+
+[03/16/2018](meetings/03-16-2018)
