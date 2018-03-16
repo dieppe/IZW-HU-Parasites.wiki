@@ -84,4 +84,4 @@ In our case, only the phenotype information is used for reconstruction of ancest
 
 # Meeting notes
 
-[03/16/2018](03-16-2018)
+[03/16/2018](03-16-2018-meeting-summary)
