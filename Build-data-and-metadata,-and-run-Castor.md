@@ -44,3 +44,8 @@ and a freeliving as such:
 - Depth
 - Heights
 - Number of children
+
+# General questions
+
+- Why do we build a separate node list instead of directly tagging the tree?
+- Why do we only tag leaves (afaik Ancestral State Reconstruction works with partially known Ancestral State and does not mean all Ancestral States are unknown)?
