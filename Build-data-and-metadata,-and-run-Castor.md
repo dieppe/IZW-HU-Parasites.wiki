@@ -39,13 +39,27 @@ and a freeliving as such:
 
 `code.metadata.build_nodelist` builds a node list (indexed as the subtree built in the previous step) with the following information:
 - `OTT` id
-- Original tag (`{NA|1|2}` with `1 being P, 2 being FL`)
+- Original tag (`{NA|1|2}` with `2 being P, 1 being FL`)
 - Final tag (not there yet)
 - Depth
 - Heights
 - Number of children
 
+## Building a tagged tree
+
+For all leaves of the tree, inspect the nodelist and tag the tree by assigning the tag to the name of the node.
+
+# Running castor
+
+`RPy2` is used to run castor with the tagged tree. This is a strong incentive to rewrite everything as R -- takes a lot of time of writing stuff in python and reading it again in R.
+
+We made a small modification to the code: the tagged tree contains directly the tags `{NA|1|2}` which can then be transformed in a fast way into states that castor can read (integers) using `as.integer(leaves)`.
+
+The tagged tree is read as well as the original subtree. Castor is then run. On the python side of things, the matrix returned by castor is read and the indexes of the original subtrees are used to retrieve the actual `OTT`s instead of the tags (the matrix returned by castor gives the results with each row index corresponding to the tree node index as read in R).
+
 # General questions
 
 - Why do we build a separate node list instead of directly tagging the tree?
+  - This does not seem to have a good reason behind it, maybe an architectural refactor could be beneficial.
 - Why do we only tag leaves (afaik Ancestral State Reconstruction works with partially known Ancestral State and does not mean all Ancestral States are unknown)?
+  - Fitch and Sankoff work that way :)
